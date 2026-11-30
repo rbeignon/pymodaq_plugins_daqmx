@@ -73,7 +73,7 @@ class DAQ_0DViewer_DAQmx_Counter(DAQ_Viewer_base):
         # one sample is taken at the first tick of the clock: the number of edges during one counting time
         counter = CounterInputTask(TaskConfig(
             channels=[CICountEdges(self.settings['counter_channel'], edge=Edge.RISING)],
-            timing=ClockSettings(rate=frequency, samples=1, source=counter_output_terminal(clock_channel))))
+            timing=ClockSettings(rate=frequency, samples=2, source=counter_output_terminal(clock_channel))))
         self.controller = CounterControllers(clock, counter)
 
     def _dte(self, rate: float) -> DataToExport:
@@ -91,7 +91,7 @@ class DAQ_0DViewer_DAQmx_Counter(DAQ_Viewer_base):
         group = self.controller.group
         group.start()
         try:
-            return int(self.controller.counter.read_counter(samples=1)[0, 0])
+            return int(self.controller.counter.read_counter(samples=2)[0, 0])
         finally:
             group.stop()
 
