@@ -15,5 +15,5 @@ __all__ = [
     'AnalogEdgeTrigger', 'AnalogInputTask', 'AnalogOutputTask',
     'CICountEdges', 'ChannelKind', 'COPulseFreq', 'ChangeDetectionSettings', 'ClockSettings',
     'CounterInputTask', 'CounterOutputTask', 'DigitalEdgeTrigger', 'DigitalIn', 'DigitalOut', 'DigitalTask', 'ImplicitTiming', 'NIDAQSystem',
-    'TaskConfig', 'TaskGroup', 'TaskListener', 'counter_output_terminal',
+    'TaskConfig', 'TaskGroup', 'TaskListener', 'counter_output_terminal'
 ]

@@ -91,7 +91,7 @@ class DAQ_0DViewer_DAQmx_Counter(DAQ_Viewer_base):
         group = self.controller.group
         group.start()
         try:
-            return int(self.controller.counter.read_counter(samples=2)[0, 0])
+            return int(np.diff(self.controller.counter.read_counter(samples=2)[0])[0])
         finally:
             group.stop()
 
