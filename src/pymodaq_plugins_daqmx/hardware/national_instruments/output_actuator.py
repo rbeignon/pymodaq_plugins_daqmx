@@ -94,6 +94,7 @@ class OutputActuator(DAQ_Move_base):
 
     def move_abs(self, value: DataActuator):
         value = self.check_bound(value)
+        value = self.set_position_with_scaling(value)
         level = self.clip(float(value.value(self.axis_unit)))
         self.target_value = DataActuator(data=level, units=self.axis_unit)
         self.drive(level)

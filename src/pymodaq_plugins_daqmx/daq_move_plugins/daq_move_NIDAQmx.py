@@ -10,11 +10,11 @@ from pymodaq.control_modules.move_utility_classes import comon_parameters_fun, m
 from pymodaq.utils.daq_utils import ThreadCommand
 
 from pymodaq_plugins_daqmx.hardware.national_instruments.api import (AnalogOutputTask, AOCurrent, AOVoltage,
-                                                                      ChannelKind, TaskConfig)
+                                                                      ChannelKind, TaskConfig, NIDAQSystem)
 from pymodaq_plugins_daqmx.hardware.national_instruments.output_actuator import OutputActuator
 
 ANALOG_TYPES = {'voltage': (AOVoltage, 'V'), 'current': (AOCurrent, 'A')}  # type -> channel of the API, unit
-
+AO_CHANNELS = NIDAQSystem().all_channels(ChannelKind.AO)
 
 class DAQ_Move_NIDAQmx(OutputActuator):
     """One analog output: the level in V or A, cut to the range of the output."""
@@ -24,7 +24,7 @@ class DAQ_Move_NIDAQmx(OutputActuator):
     output_kind = ChannelKind.AO
     rebuild_on = ('channel', 'type', 'min_val', 'max_val')
     params = [
-        {'title': 'Output:', 'name': 'channel', 'type': 'list', 'limits': [], 'tip': 'An analog output (Dev1/ao0)'},
+        {'title': 'Output:', 'name': 'channel', 'type': 'list', 'limits': AO_CHANNELS   , 'tip': 'An analog output (Dev1/ao0)'},
         {'title': 'Type:', 'name': 'type', 'type': 'list', 'limits': list(ANALOG_TYPES), 'value': 'voltage'},
         {'title': 'Min:', 'name': 'min_val', 'type': 'float', 'value': -10., 'suffix': 'V',
          'tip': 'Lowest level of the output; the level asked is cut to the range'},
